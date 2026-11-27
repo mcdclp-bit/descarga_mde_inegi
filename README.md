@@ -1,5 +1,28 @@
 # Descarga MDE INEGI (complemento de QGIS)
 
+## In English
+
+**Descarga MDE INEGI** is a QGIS plugin (QGIS 3.22 or later and QGIS 4) that downloads data
+published by INEGI, Mexico's national institute of statistics and geography, for the area
+covered by a vector layer:
+
+- **Digital elevation models**: 1.5 m and 5 m (high-resolution models by 1:10,000 tile,
+  bare-earth or surface; partial coverage) and 15 m (Mexican Elevation Continuum, CEM 4.0
+  or 3.0; nationwide). The tiles are converted to GeoTIFF, merged, clipped to the area and
+  added to the project.
+- **1:50,000 hydrographic network** (edition 2.0) of the sub-basin where the area lies: streams
+  with their order and condition, drainage points, water bodies, river and stream names and the
+  sub-basin polygon, in a GeoPackage loaded with styling.
+- **1:50,000 and 1:20,000 topographic maps** of the sheets that touch the area: the
+  georeferenced image (TIF) and/or the vector dataset (SHP) in a GeoPackage.
+
+Coverage: Mexico only. It needs an internet connection and no external Python libraries. The
+user interface and the rest of this README are in Spanish. Install it from the QGIS plugin
+manager, or with *Plugins ▸ Manage and Install Plugins ▸ Install from ZIP*. Bugs and
+suggestions: <https://github.com/mcdclp-bit/descarga_mde_inegi/issues>.
+
+## En español
+
 A partir de una capa vectorial —el shape de un predio, una cuenca, un trazo— consulta qué
 modelos digitales de elevación publica el INEGI para esa zona, los descarga, los convierte a
 GeoTIFF, une las cartas, recorta al área y agrega el resultado al proyecto. También baja la
