@@ -1,14 +1,21 @@
 [general]
 name=Descarga MDE INEGI
-description=Descarga los modelos digitales de elevación del INEGI (1.5 m, 5 m y CEM de 15 m), la red hidrográfica 1:50 000 y las cartas topográficas 1:50 000 y 1:20 000 que cubren una capa vectorial.
-about=A partir de una capa vectorial (el shape de un predio, una cuenca, un trazo…) consulta en línea qué modelos digitales de elevación publica el INEGI para esa zona, los descarga, los convierte a GeoTIFF, une las cartas en un mosaico, lo recorta al área y lo agrega al proyecto.
+description=Downloads INEGI (Mexico) digital elevation models (1.5 m, 5 m and the 15 m Mexican Elevation Continuum), the 1:50,000 hydrographic network and the 1:50,000 and 1:20,000 topographic maps covering a vector layer. / Descarga del INEGI los modelos digitales de elevación, la red hidrográfica y las cartas topográficas que cubren una capa vectorial.
+about=Starting from a vector layer (a parcel, a watershed, a road alignment…), the plugin asks INEGI's online services which digital elevation models exist for that area, downloads them, converts them to GeoTIFF, merges the tiles into a mosaic, clips it to the area and adds it to the project.
+    Resolutions: 1.5 m and 5 m (1:10,000 tiles, bare-earth or surface models, partial coverage) and 15 m (Mexican Elevation Continuum, CEM 4.0 or 3.0, nationwide, clipped to the area).
+    1:50,000 hydrographic network (edition 2.0) of the sub-basin where the area lies (found through INEGI's map service; if the area lies in none, the nearest one): streams with their order and condition, drainage points, water bodies, river and stream names and the sub-basin polygon, gathered in a GeoPackage and loaded with styling.
+    1:50,000 and 1:20,000 topographic maps of the sheets that touch the area, latest edition: the georeferenced image (TIF) as a raster layer and/or the vector dataset (SHP) gathered in a GeoPackage.
+    It uses the same services as INEGI's official web application "Continuo de elevaciones mexicano y modelos digitales de elevación" (https://www.inegi.org.mx/app/geo2/elevacionesmex/) and the inegi.org.mx map catalogue.
+    Coverage: Mexico only. Requires an internet connection (it queries INEGI's online services); it does not install any external libraries. The user interface is in Spanish. The data belong to INEGI and are used under its free-use terms; please cite the source. Independent plugin, not officially affiliated with INEGI.
+    En español:
+    A partir de una capa vectorial (el shape de un predio, una cuenca, un trazo…) consulta en línea qué modelos digitales de elevación publica el INEGI para esa zona, los descarga, los convierte a GeoTIFF, une las cartas en un mosaico, lo recorta al área y lo agrega al proyecto.
     Resoluciones: 1.5 m y 5 m (cartas 1:10 000, de terreno o de superficie, cobertura parcial) y 15 m (Continuo de Elevaciones Mexicano 4.0 o 3.0, cobertura nacional, recortado al área).
     Red hidrográfica escala 1:50 000 edición 2.0 de la subcuenca donde cae el área (la ubica el servicio de mapas de INEGI; si el área no cae en ninguna, la más cercana): corrientes con su orden y condición, puntos de drenaje, cuerpos de agua, nombres de ríos y arroyos y polígono de la subcuenca, reunidos en un GeoPackage y cargados con simbología.
     Cartas topográficas 1:50 000 y 1:20 000 de las hojas que tocan el área, en su edición más reciente: la imagen georreferenciada (TIF) como capa ráster y/o el conjunto de datos vectoriales (SHP) reunido en un GeoPackage.
     Usa los mismos servicios que la aplicación oficial «Continuo de elevaciones mexicano y modelos digitales de elevación» (https://www.inegi.org.mx/app/geo2/elevacionesmex/) y el catálogo de mapas de inegi.org.mx. Requiere conexión a internet. Los datos son del INEGI y se usan conforme a sus términos de libre uso; cita la fuente.
     Cobertura: sólo la República Mexicana. Necesita conexión a internet (consulta en línea los servicios del INEGI); no instala bibliotecas externas.
     Complemento independiente, sin relación oficial con el INEGI.
-version=1.3.1
+version=1.3.2
 qgisMinimumVersion=3.22
 qgisMaximumVersion=4.99
 supportsQt6=True
@@ -23,7 +30,8 @@ tags=dem, elevation, lidar, terrain, hydrography, river network, watershed, topo
 experimental=False
 deprecated=False
 hasProcessingProvider=no
-changelog=1.3.1 Primera versión para el repositorio oficial de complementos de QGIS: autores, correo de contacto, ligas al código y al registro de fallas, y etiquetas en inglés. Las fallas menores que no deben interrumpir el trabajo (la simbología de una capa, el modo de errores de GDAL) ahora se anotan en el registro de Python en lugar de descartarse. Sin cambios de funcionamiento.
+changelog=1.3.2 Description and about also in English, as the official QGIS plugin repository requires; the user interface is still in Spanish. No functional changes. / Descripción y presentación también en inglés, como pide el repositorio oficial de complementos de QGIS; la interfaz sigue en español. Sin cambios de funcionamiento.
+    1.3.1 Preparada para el repositorio oficial de complementos de QGIS: autores, correo de contacto, ligas al código y al registro de fallas, y etiquetas en inglés. Las fallas menores que no deben interrumpir el trabajo (la simbología de una capa, el modo de errores de GDAL) ahora se anotan en el registro de Python en lugar de descartarse. Sin cambios de funcionamiento.
     1.3.0 La red hidrográfica ahora sí se encuentra por ubicación: la subcuenca del área se pregunta al servicio de mapas de INEGI (el catálogo de descargas no trae coordenadas de la red) y, si el área no cae en ninguna, se propone la más cercana. Se entrega la red completa de la subcuenca (casilla nueva para dejar sólo los tramos del área o, si no pasa ninguno, los más cercanos). Se carga en un grupo, con las corrientes según su orden y condición y los nombres de ríos y arroyos rotulados, y con el sistema de coordenadas ITRF92 que declara INEGI. La bitácora dice si por el rectángulo del área pasa alguna corriente. Un archivo de salida que está cargado en el proyecto ya no se pisa en ningún sistema: el nuevo toma un consecutivo.
     1.2.1 Probado en QGIS 4.2 (Qt6) y en QGIS 3.44, además de 3.34. El complemento trabaja igual aunque QGIS arranque con las excepciones de GDAL activadas (3.44 y 4.x) y consulta a INEGI por HTTP/1.1 también en QGIS 4, como en QGIS 3. Al reunir capas vectoriales, un objeto que no se puede transformar o escribir se omite y se avisa en vez de detener o estropear la capa. Aparece también en el menú Complementos. El título de la ventana trae la versión, la bitácora anota con qué QGIS, Qt, Python y GDAL corre, y una falla no prevista deja ahí su detalle.
     1.2.0 Descarga de cartas topográficas 1:50 000 y 1:20 000 (imagen y datos vectoriales). La red hidrográfica por clave se busca también con el buscador de la página de Hidrografía de INEGI.
